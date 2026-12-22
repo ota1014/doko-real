@@ -51,13 +51,14 @@ def affiliate_block(spot):
                f'?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fyado%2Fsearch%2F%3Ff_keyword%3D{kw_jp}&link_type=text')
     klook = (f'https://affiliate.klook.com/redirect?aid=123307&aff_adid=1293166'
              f'&k_site=https%3A%2F%2Fwww.klook.com%2Fja%2Fsearch%2F%3Fquery%3D{kw_en}')
-    booking = f'https://www.booking.com/searchresults.ja.html?ss={kw_book}&lang=ja'
+    souvenir = (f'https://hb.afl.rakuten.co.jp/hgc/547aa6cd.f4da91da.547aa6ce.994ce031/'
+                f'?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F{quote(spot["kw_jp"] + " お土産")}%2F&link_type=text')
     return (
         '  <div class="affiliate-section reveal">\n'
         f'    <h3>{name}周辺の宿・体験を予約する</h3>\n'
         f'    <p>{name}エリアの宿泊・観光・体験はこちら</p>\n'
         '    <div class="affiliate-btns">\n'
-        f'      <a href="{booking}" class="btn-affiliate btn-booking" target="_blank" rel="noopener">🏨 Booking.comで宿を探す</a>\n'
+        f'      <a href="{souvenir}" class="btn-affiliate btn-rakuten" target="_blank" rel="nofollow sponsored noopener">🎁 楽天市場でお土産を探す</a>\n'
         f'      <a href="{rakuten}" class="btn-affiliate btn-rakuten" target="_blank" rel="nofollow sponsored noopener">🏨 楽天トラベルで宿を探す</a>\n'
         f'      <a href="{klook}" class="btn-affiliate btn-klook" target="_blank" rel="nofollow sponsored noopener">🎟 Klookで体験を探す</a>\n'
         '    </div>\n  </div>'
